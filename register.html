@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>注册 - 校园二手交易</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .register-box { max-width: 400px; margin: 50px auto; background: white; padding: 30px; border-radius: 10px; }
+        .error { color: red; font-size: 12px; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="register-box">
+            <h2>用户注册</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>用户名（3-12位字母数字）</label>
+                    <input type="text" id="regUsername" required>
+                    <div id="usernameError" class="error"></div>
+                </div>
+                <div class="form-group">
+                    <label>邮箱</label>
+                    <input type="email" id="regEmail" required>
+                    <div id="emailError" class="error"></div>
+                </div>
+                <div class="form-group">
+                    <label>密码（6-20位）</label>
+                    <input type="password" id="regPassword" required>
+                    <div id="pwdError" class="error"></div>
+                </div>
+                <div class="form-group">
+                    <label>确认密码</label>
+                    <input type="password" id="confirmPwd" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%">注册</button>
+            </form>
+        </div>
+    </div>
+    <footer><div id="student-info"></div></footer>
+    <script src="js/data.js"></script>
+    <script>
+        displayStudentInfo();
+        const form = document.getElementById('registerForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let valid = true;
+            const username = document.getElementById('regUsername').value;
+            const email = document.getElementById('regEmail').value;
+            const pwd = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('confirmPwd').value;
+
+            if (!/^[a-zA-Z0-9]{3,12}$/.test(username)) {
+                document.getElementById('usernameError').innerText = '用户名需3-12位字母数字';
+                valid = false;
+            } else document.getElementById('usernameError').innerText = '';
+            if (!/^\S+@\S+\.\S+$/.test(email)) {
+                document.getElementById('emailError').innerText = '邮箱格式不正确';
+                valid = false;
+            } else document.getElementById('emailError').innerText = '';
+            if (pwd.length < 6 || pwd.length > 20) {
+                document.getElementById('pwdError').innerText = '密码长度6-20位';
+                valid = false;
+            } else document.getElementById('pwdError').innerText = '';
+            if (pwd !== confirm) {
+                alert('两次密码不一致');
+                valid = false;
+            }
+            if (!valid) return;
+
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+            if (users.find(u => u.username === username)) {
+                alert('用户名已存在');
+                return;
+            }
+            const newUser = {
+                id: Date.now(),
+                username,
+                password: pwd,
+                email,
+                role: 'user',
+                avatar: '👤'
+            };
+            users.push(newUser);
+            localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+            alert('注册成功，请登录');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车 - 校园二手交易平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .cart-container { background: white; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .cart-table { width: 100%; border-collapse: collapse; }
+        .cart-table th, .cart-table td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        .cart-summary { text-align: right; margin-top: 20px; font-size: 1.2rem; }
+        .btn-sm { padding: 4px 10px; font-size: 14px; margin: 0 2px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo"><a href="index.html">🏫 校园二手交易</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="cart.html">购物车</a></li>
+                <li><a href="profile.html">个人中心</a></li>
+            </ul>
+            <div id="userInfo" class="user-info"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="cart-container">
+            <h2>我的购物车</h2>
+            <table class="cart-table" id="cartTable">
+                <thead>
+                    <tr>
+                        <th>商品</th><th>名称</th><th>单价</th><th>数量</th><th>小计</th><th>操作</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div class="cart-summary">
+                总计：¥<span id="totalAmount">0</span>
+                <button class="btn btn-danger" onclick="clearCart()" style="margin-left:20px">清空购物车</button>
+                <button class="btn btn-primary" onclick="goCheckout()">去结算</button>
+            </div>
+        </div>
+    </div>
+
+    <footer><div id="student-info"></div></footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

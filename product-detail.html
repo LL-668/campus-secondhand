@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>商品详情</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>...</header>
+    <div class="container" id="detailContainer"></div>
+    <footer><div id="student-info"></div></footer>
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script>
+        displayStudentInfo();
+        updateNav();
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get('id'));
+        const product = getAllProducts().find(p => p.id === productId);
+        if (!product) {
+            document.getElementById('detailContainer').innerHTML = '<p>商品不存在</p>';
+        } else {
+            const imgContent = product.image && (product.image.startsWith('img/') || product.image.startsWith('data:image')) 
+                ? `<img src="${product.image}" alt="${product.title}" style="max-width:300px;max-height:300px;object-fit:cover;">` 
+                : `<span style="font-size:4rem">${product.image || '📦'}</span>`;
+            document.getElementById('detailContainer').innerHTML = `
+                <div class="product-detail">
+                    <div>${imgContent}</div>
+                    <h2>${product.title}</h2>
+                    <p>价格：¥${product.price}</p>
+                    <p>分类：${product.category}</p>
+                    <p>描述：${product.description}</p>
+                    <p>卖家：${product.sellerName}</p>
+                    <button class="btn btn-primary" onclick="addToCartAndRedirect(${product.id})">加入购物车</button>
+                    <button class="btn" onclick="history.back()">返回</button>
+                </div>
+            `;
+        }
+        function addToCartAndRedirect(pid) {
+            const user = getCurrentUser();
+            if (!user) { alert('请先登录'); location.href='login.html'; return; }
+            addToCart(user.id, pid, 1);
+            alert('已加入购物车');
+            window.location.href = 'cart.html';
+        }
+    </script>
+</body>
+</html>

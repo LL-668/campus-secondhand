@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>结算 - 校园二手交易平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .checkout-box { max-width: 600px; margin: 30px auto; background: white; padding: 25px; border-radius: 10px; }
+        .order-items { background: #f9f9f9; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .item-row { display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 8px 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo"><a href="index.html">🏫 校园二手交易</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="cart.html">购物车</a></li>
+                <li><a href="profile.html">个人中心</a></li>
+            </ul>
+            <div id="userInfo" class="user-info"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="checkout-box">
+            <h2>确认订单信息</h2>
+            <div id="orderPreview" class="order-items"></div>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label>收货地址</label>
+                    <input type="text" id="address" placeholder="请输入详细地址" required>
+                </div>
+                <div class="form-group">
+                    <label>联系电话</label>
+                    <input type="tel" id="phone" placeholder="手机号码" required>
+                </div>
+                <div class="form-group">
+                    <label>备注（选填）</label>
+                    <textarea id="remark" rows="2"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%">提交订单</button>
+            </form>
+        </div>
+    </div>
+
+    <footer><div id="student-info"></div></footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script>
+        // 加载购物车预览
+        function loadPreview() {
+            const user = getCurrentUser();
+            if (!user) { alert('请先登录'); window.location.href = 'login.html'; return; }
+            const cart = getCartByUser(user.id);
+            const products = getAllProducts();
+            let orderItems = [];
+            let total = 0;
+            for (let ci of cart) {
+                const p = products.find(p => p.id === ci.productId);
+                if (p) {
+                    orderItems.push({ title: p.title, price: p.price, quantity: ci.quantity });
+                    total += p.price * ci.quantity;
+                }
+            }
+            if (orderItems.length === 0) {
+                document.getElementById('orderPreview').innerHTML = '<p>购物车为空，无法结算</p>';
+                return;
+            }
+            let html = '<h3>商品清单</h3>';
+            orderItems.forEach(item => {
+                html += `<div class="item-row"><span>${item.title} x ${item.quantity}</span><span>¥${(item.price * item.quantity).toFixed(2)}</span></div>`;
+            });
+            html += `<div class="item-row" style="font-weight:bold; border-top:2px solid #ccc;"><span>总计</span><span>¥${total.toFixed(2)}</span></div>`;
+            document.getElementById('orderPreview').innerHTML = html;
+            window.totalAmount = total;
+            window.orderItems = orderItems.map((item, idx) => ({
+                productId: cart[idx].productId,
+                title: item.title,
+                price: item.price,
+                quantity: item.quantity
+            }));
+        }
+
+        // 提交订单
+        function submitOrder(event) {
+            event.preventDefault();
+            const user = getCurrentUser();
+            if (!user) return;
+            const address = document.getElementById('address').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            if (!address || !phone) {
+                alert('请填写完整的收货信息');
+                return;
+            }
+            if (!window.orderItems || window.orderItems.length === 0) {
+                alert('购物车为空');
+                return;
+            }
+            // 调用 data.js 中的 createOrder
+            createOrder(user.id, window.orderItems, window.totalAmount, address, phone);
+            alert('订单已提交，可在个人中心查看');
+            window.location.href = 'profile.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateNav();
+            displayStudentInfo();
+            loadPreview();
+            document.getElementById('checkoutForm').addEventListener('submit', submitOrder);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园二手交易平台 - 首页</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .category-nav { display: flex; gap: 15px; margin: 20px 0; justify-content: center; flex-wrap: wrap; }
+        .category-item { padding: 5px 15px; background: #ecf0f1; border-radius: 20px; cursor: pointer; transition: 0.3s; }
+        .category-item:hover, .category-item.active { background: #3498db; color: white; }
+        .search-bar { display: flex; gap: 10px; max-width: 500px; margin: 20px auto; }
+        .search-bar input { flex: 1; padding: 8px; border-radius: 20px; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo"><a href="index.html">🏫 校园二手交易</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="cart.html">购物车</a></li>
+                <li><a href="profile.html">个人中心</a></li>
+            </ul>
+            <div id="userInfo" class="user-info"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 轮播图 -->
+        <div class="carousel">
+            <div class="carousel-inner" id="carouselInner">
+                <div class="carousel-item"><img src="img/lunbotu1.jpg" alt="轮播图1"><span class="carousel-text">📚 二手书籍低至1折</span></div>
+                <div class="carousel-item"><img src="img/lunbotu2.jpg" alt="轮播图2"><span class="carousel-text">📱 数码产品超值换新</span></div>
+                <div class="carousel-item"><img src="img/lunbotu3.jpg" alt="轮播图3"><span class="carousel-text">🎸 生活好物等你来淘</span></div>
+            </div>
+            <button class="carousel-control prev" onclick="prevSlide()">❮</button>
+            <button class="carousel-control next" onclick="nextSlide()">❯</button>
+        </div>
+
+        <!-- 搜索与分类 -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="搜索商品...">
+            <button class="btn btn-primary" onclick="searchProducts()">搜索</button>
+        </div>
+        <div class="category-nav" id="categoryNav"></div>
+
+        <!-- 商品列表 -->
+        <div id="productList" class="product-grid"></div>
+    </div>
+
+    <footer>
+        <div id="student-info"></div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/index.js"></script>
+    <script>
+        displayStudentInfo();
+        updateNav();
+        initCarousel();
+        renderCategoryNav();
+        loadProducts();
+    </script>
+</body>
+</html>

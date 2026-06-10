@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 校园二手交易平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .tabs { display: flex; gap: 15px; margin: 20px 0; border-bottom: 2px solid #ddd; }
+        .tab-btn { padding: 8px 20px; background: none; border: none; cursor: pointer; font-size: 1rem; }
+        .tab-btn.active { border-bottom: 3px solid #3498db; color: #3498db; }
+        .tab-content { display: none; background: white; padding: 20px; border-radius: 8px; margin-top: 10px; }
+        .product-card { display: flex; gap: 15px; align-items: center; border: 1px solid #eee; padding: 12px; margin-bottom: 12px; border-radius: 8px; }
+        .order-card { border: 1px solid #ddd; margin-bottom: 15px; padding: 12px; border-radius: 8px; }
+        .publish-form { max-width: 500px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo"><a href="index.html">🏫 校园二手交易</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="cart.html">购物车</a></li>
+                <li><a href="profile.html">个人中心</a></li>
+            </ul>
+            <div id="userInfo" class="user-info"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('orders')">我的订单</button>
+            <button class="tab-btn" onclick="showTab('myProducts')">我发布的商品</button>
+            <button class="tab-btn" onclick="showTab('publish')">发布新商品</button>
+        </div>
+
+        <!-- 我的订单 -->
+        <div id="orders" class="tab-content" style="display:block">
+            <h3>订单列表</h3>
+            <div id="ordersList"></div>
+        </div>
+
+        <!-- 我发布的商品 -->
+        <div id="myProducts" class="tab-content">
+            <h3>我发布的商品</h3>
+            <div id="myProductsList"></div>
+        </div>
+
+        <!-- 发布商品表单 -->
+        <div id="publish" class="tab-content">
+            <h3>发布新商品</h3>
+            <div class="publish-form">
+                <div class="form-group">
+                    <label>商品名称</label>
+                    <input type="text" id="prodTitle" placeholder="请输入商品名称">
+                </div>
+                <div class="form-group">
+                    <label>价格(¥)</label>
+                    <input type="number" id="prodPrice" step="0.01" placeholder="价格">
+                </div>
+                <div class="form-group">
+                    <label>分类</label>
+                    <select id="prodCategory">
+                        <option value="数码">数码</option>
+                        <option value="书籍">书籍</option>
+                        <option value="服饰">服饰</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>商品图片</label>
+                    <input type="file" id="prodImage" accept="image/*">
+                    <div id="imagePreview" style="margin-top:10px;max-width:200px;"></div>
+                </div>
+                <div class="form-group">
+                    <label>商品描述</label>
+                    <textarea id="prodDesc" rows="3" placeholder="描述商品新旧程度、交易方式等"></textarea>
+                </div>
+                <button id="publishBtn" class="btn btn-primary">立即发布</button>
+            </div>
+        </div>
+    </div>
+
+    <footer><div id="student-info"></div></footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
